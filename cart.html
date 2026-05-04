@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+   
+  <html >
+<head>
+    <meta charset="UTF-8">
+       <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سلة مشتريات| TechWorld</title>
+    
+س
+
+    <link rel="stylesheet" href="style.css">
+      
+
+       </head>   
+<body class="dark-theme">
+          <header id="main-header">
+            
+            
+            <div class="container">
+          
+                <div class="logo"><h1>Tech<span>World</span></h1></div>
+              <nav>
+                <ul>
+                    <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="laptops.html">لابتوبات</a></li>
+                    <li><a href="desktops.html">حواسيب مكتبية</a></li>
+                       <li><a href="accessories.html">اكسسوارات</a></li>
+                     <li><a href="about.html">عن المتجر</a></li>
+                    <li><a href="contact.html">اتصل بنا</a></li>
+                </ul>
+            </nav>
+           
+                <div class="header-actions">
+                <button id="theme-toggle">
+           
+                    <span class="sun">☀️</span>
+                      <span class="moon">🌙</span>
+                       </button>
+                <a href="cart.html" class="cart-icon">🛒 <span id="cart-count">0</span></a>
+                 <a href="login.html" class="btn-login">دخول</a>
+            </div>
+            </div>
+    </header>
+
+    <main class="container">
+        <h2 class="section-title">سله </h2>
+        
+        <div class="forms-wrapper" style="display: grid; grid-template-columns: 2fr 1fr; gap: 30px; align-items: start;">
+              <div class="form-section">
+                   <h3>المنتجات </h3>
+                <div class="table-responsive">
+                    <table class="pricing-table">
+                          <thead>
+                            <tr>
+                                  <th>المنتج</th>
+                                <th>السعر</th>
+                             
+                                  <th>الكمية</th>
+                                   <th>الإجمالي</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cart-table-body">
+                    
+                            <tr>
+                                <td></td>
+                    
+                                   <td>120000 ج.م</td>
+                                <td>1</td>
+                                   <td>120000 ج.م</td>
+                              </tr>
+                          </tbody>
+                      </table>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>ملخص الطلب</h3>
+                     <div style="margin: 20px 0;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
+                          <span>الإجمالي الفرعي:</span>
+                          <span>120,000 ج.م</span>
+                    </div>
+            
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
+                          <span>الشحن:</span>
+                        <span style="color: var(--accent-neon);">مجاناً</span>
+                      </div>
+                         <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 15px 0;">
+                    <div style="display: flex; justify-content: space-between; font-size: 22px; font-weight: 700; color: var(--accent-neon);">
+                        <span>الإجمالي الكلي:</span>
+                           <span id="final-total-display">0 ج.م</span>
+              
+                       </div>
+                   </div>
+                   <button id="checkout-btn" class="btn btn-primary" style="width: 100%;">إتمام عملية الشراء</button>
+            </div>
+          </div>
+       </main>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+  
+  <!DOCTYPE html>
+<html>
+<head>
+       <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اتصل بنا | TechWorld</title>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+    <header id="main-header">
+        <div class="container">
+            <div class="logo">
+                <h1>Tech<span>World</span></h1>
+            </div>
+            <nav>
+                <ul>
+                       <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="laptops.html">لابتوبات</a></li>
+                       <li><a href="desktops.html">حواسيب مكتبية</a></li>
+                    <li><a href="accessories.html">اكسسوارات</a></li>
+                      <li><a href="about.html">عن المتجر</a></li>
+                    <li><a href="contact.html" class="active">اتصل بنا</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <button id="theme-toggle">
+                      <span class="sun">☀️</span>
+                    <span class="moon">🌙</span>
+                </button>
+                <a href="cart.html" class="cart-icon">🛒 <span id="cart-count">0</span></a>
+                <a href="login.html" class="btn-login">دخول</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <h2 class="section-title">خلينا نشوفك تاني</h2>
+        <div class="forms-wrapper">
+            <div class="form-section">
+                <h3>ارسل مشكلتلك وهنحلهالك</h3>
+                <form id="contactForm">
+                    <div class="input-group">
+                        <label>اسمك بالكامل</label>
+                        <input type="text" id="name" placeholder= الشناوي  مثلا محمد >
+                        <span class="error-msg" id="name-error"></span>
+                    </div>
+                    <div class="input-group">
+                        <label>البريد الإلكتروني</label>
+                        <input type="email" id="email" placeholder="name@example.com">
+                        <span class="error-msg" id="email-error"></span>
+                    </div>
+                    <div class="input-group">
+                        <label>مشكلتلك او ملاحظتك</label>
+                        <textarea id="message" rows="5" placeholder="اكتب تفاصيل هنا..."></textarea>
+                        <span class="error-msg" id="message-error"></span>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">إرسال الرسالة</button>
+                </form>
+            </div>
+            <div class="form-section">
+                
+                <p style="color: var(--text-secondary); margin-bottom: 20px;">ممكن تزورنا في فرع</p>
+                <div class="video-container" style="height: 350px; border-radius: 20px; overflow: hidden; border: var(--border-glow);">
+                  
+            </div>
+        </div>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

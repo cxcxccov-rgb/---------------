@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تفاصيل المنتج - TechWorld</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        .product-page { margin-top: 150px; margin-bottom: 80px; }
+        .gallery-container { display: flex; flex-direction: column; gap: 20px; }
+        .main-img-box { background: #000; padding: 40px; border-radius: 25px; border: 1px solid rgba(0, 210, 255, 0.2); }
+        .thumbnails { display: flex; gap: 15px; justify-content: center; }
+        .thumb { width: 80px; height: 80px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); padding: 5px; cursor: pointer; transition: 0.3s; }
+        .availability { display: flex; align-items: center; gap: 10px; color: #2ecc71; font-weight: 700; margin-bottom: 10px; }
+        .status-dot { width: 10px; height: 10px; background: #2ecc71; border-radius: 50%; box-shadow: 0 0 10px #2ecc71; }
+
+        /* Tabs System */
+        .tabs-container { margin-top: 50px; }
+        .tabs-header { display: flex; gap: 30px; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 30px; }
+        .tab-btn { padding: 15px 0; background: none; border: none; color: var(--text-secondary); font-size: 18px; font-weight: 700; cursor: pointer; position: relative; }
+        .tab-btn.active { color: var(--accent-neon); }
+        .tab-btn.active::after { content: ''; position: absolute; bottom: -1px; right: 0; width: 100%; height: 3px; background: var(--accent-neon);  }
+        .tab-content { display: none; line-height: 2; color: var(--text-secondary); }
+        .tab-content.active { display: block; animation: fadeIn 0.5s ease; }
+
+    </style>
+</head>
+<body class="dark-theme">
+    <header id="main-header">
+        <div class="container">
+            <div class="logo"><h1>Tech<span>World</span></h1></div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="laptops.html">لابتوبات</a></li>
+                    <li><a href="desktops.html">حواسيب مكتبية</a></li>
+                    <li><a href="accessories.html">اكسسوارات</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <button id="theme-toggle" title="تبديل الثيم">
+                    <span class="icon-sun">☀️</span>
+                    <span class="icon-moon">🌙</span>
+                </button>
+                <a href="cart.html" class="cart-icon">🛒 <span id="cart-count">0</span></a>
+                <a href="login.html" class="btn-login">دخول</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container product-page">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 60px;">
+            
+            <div class="gallery-container">
+                <div class="main-img-box">
+                    <img id="detail-img" src="" alt="Product" style="width: 100%; max-height: 450px; object-fit: contain;">
+                </div>
+                <div class="thumbnails">
+                    <img src="" class="thumb" onclick="changeImg(this.src)">
+                    <img src="" class="thumb" onclick="changeImg(this.src)">
+                    <img src="" class="thumb" onclick="changeImg(this.src)">
+                </div>
+            </div>
+
+            
+            <div class="info-container">
+                <div class="availability"><span class="status-dot"></span> متاح في المخزن</div>
+                <h1 id="detail-title" style="font-size: 38px; color: white; margin-bottom: 15px;">اسم المنتج</h1>
+                <p id="detail-price" style="font-size: 32px; color: var(--accent-neon); font-weight: 900; margin-bottom: 30px;">0 ج.م</p>
+                
+                <button id="add-to-cart-detail" class="btn btn-primary" style="width: 100%; padding: 20px; font-size: 20px; margin-bottom: 40px;">أضف للسلة الآن</button>
+
+                <div class="tabs-container">
+                    <div class="tabs-header">
+                        <button class="tab-btn active" onclick="openTab(event, 'desc')">الوصف</button>
+                        <button class="tab-btn" onclick="openTab(event, 'specs')">المواصفات</button>
+                        <button class="tab-btn" onclick="openTab(event, 'compat')">التوافق</button>
+                    </div>
+                    <div id="desc" class="tab-content active">
+                        هذا المنتج يعتبر من أرقى وأقوى الإصدارات التقنية لعام 2024، صمم خصيصاً لتقديم تجربة أداء لا تضاهى مع جودة تصنيع فائقة الجودة.
+                    </div>
+                    <div id="specs" class="tab-content">
+                        <p id="detail-specs-full"></p>
+                    </div>
+                    <div id="compat" class="tab-content">
+                        يدعم كافة أنظمة التشغيل الحديثة (Windows 11, macOS, Linux) ويتوافق مع معايير توصيل USB-C و Thunderbolt 4.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        function openTab(evt, tabName) {
+            let i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) tabcontent[i].classList.remove("active");
+            tablinks = document.getElementsByClassName("tab-btn");
+            for (i = 0; i < tablinks.length; i++) tablinks[i].classList.remove("active");
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+
+        function changeImg(src) {
+            document.getElementById('detail-img').src = src;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const product = JSON.parse(sessionStorage.getItem('selectedProduct'));
+            if (product) {
+                document.getElementById('detail-title').textContent = product.name;
+                document.getElementById('detail-price').textContent = product.price;
+                document.getElementById('detail-img').src = product.img;
+                document.getElementById('detail-specs-full').textContent = product.specs;
+                
+               
+                const thumbs = document.querySelectorAll('.thumb');
+                thumbs.forEach(t => t.src = product.img);
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html >
+<head>
+     <meta charset="UTF-8">
+         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول | TechWorld</title>
+     
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark">
+       <header id="main-header">
+          <div class="container">
+                <div class="logo"><h1>Tech<span>World</span></h1></div>
+            <nav> 
+                   <ul>
+                     <li><a href="index.html">الرئيسية</a></li>
+                       <li><a href="laptops.html">لابتوبات</a></li>
+                    <li><a href="desktops.html">اجهزه مكتبية</a></li>
+                       <li><a href="accessories.html">اكسسوارات</a></li>
+                     <li><a href="about.html">عن المتجر</a></li>
+                    <li><a href="contact.html">اتصل بنا</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+ 
+                <button id="theme-toggle">
+                     <span class="sun">☀️</span>
+                    <span class="moon">🌙</span>
+                </button>
+                <a href="cart.html" class="cart-icon">🛒 <span id="cart-count">0</span></a>
+                 <a href="login.html" class="btn-login">دخول</a>
+             </div>
+            </div>
+    </header>
+
+
+    <main class="container">
+     
+     
+        <div class="forms-wrapper" style="margin-top: 100px;">
+     
+                 <div class="form-section" style="max-width: 500px; margin: 0 auto;">
+ 
+                    <span class="badge-neon">تسجيل الدخول</span>
+                 <h2>مرحباً بعودتك!</h2>
+                <form id="loginForm">
+ 
+                    <div class="form-group">
+                          <label for="login-user">اسم المستخدم</label>
+                        <input type="text" id="login-user" placeholder="اسمك هنا" required>
+                    </div>
+ 
+                    <div class="form-group">
+                         <label for="login-pass">كلمة المرور</label>
+ 
+                         <input type="password" id="login-pass" placeholder="••••••••" required>
+                      </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 20px;">دخول آمن</button>
+                </form>
+                  <p style="text-align: center; margin-top: 20px; color: var(--text-secondary);">
+                    ليس لديك حساب؟ <a href="signup.html" style="color: var(--accent-neon);">أنشئ حساباً جديداً</a>
+ 
+                </p>
+            </div>
+ 
+        </div>
+    </main>
+ 
+    <script src="script.js"></script>
+</body>
+  </html>
